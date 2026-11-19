@@ -316,7 +316,7 @@ function notify(message){
     el = document.createElement("div");
     el.id = "toastNotice";
     el.setAttribute("role","status");
-    el.style.cssText = "position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#372A22;color:#FBF7F3;padding:12px 22px;border-radius:999px;font-size:0.88rem;z-index:120;opacity:0;transition:opacity .2s ease, transform .2s ease;";
+    el.style.cssText = "position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#372A22;color:#FBF7F3;padding:12px 22px;border-radius:999px;font-size:0.88rem;z-index:120;pointer-events:none;opacity:0;transition:opacity .2s ease, transform .2s ease;";
     document.body.appendChild(el);
   }
   el.textContent = message;

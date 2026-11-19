@@ -182,10 +182,27 @@ test('pages preserve the light brand palette on dark-mode phones', () => {
     assert.match(html, /<meta name="color-scheme" content="light">/, page);
     assert.match(html, /<style>html\{color-scheme:only light!important\}<\/style>/, page);
     if (html.includes('assets/app.js')) {
-      assert.match(html, /assets\/app\.js\?v=20261113-max-it-1/, page);
+      assert.match(html, /assets\/app\.js\?v=20261119-mobile-launch-1/, page);
     }
     assert.match(html, /assets\/style\.css\?v=20261113-mobile-grid-1/, page);
   }
+});
+
+test('storefront data loads before the common app script', () => {
+  const pages = fs.readdirSync(root).filter(file => file.endsWith('.html'));
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), 'utf8');
+    const appIndex = html.indexOf('assets/app.js');
+    if (appIndex === -1) continue;
+
+    const dataIndex = html.indexOf('assets/data.js');
+    assert.ok(dataIndex !== -1 && dataIndex < appIndex, page);
+  }
+});
+
+test('add-to-cart notice does not intercept checkout taps', () => {
+  const app = fs.readFileSync(path.join(root, 'assets', 'app.js'), 'utf8');
+  assert.match(app, /z-index:120;pointer-events:none;opacity:0/);
 });
 
 test('category pages do not show a maximum-price slider', () => {
