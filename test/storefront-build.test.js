@@ -22,6 +22,8 @@ test('static deployment contains storefront pages and assets but keeps admin on 
     assert.equal(fs.existsSync(path.join(outputDirectory, 'assets', 'style.css')), true);
     assert.equal(fs.existsSync(path.join(outputDirectory, 'assets', 'data.js')), true);
     assert.equal(fs.existsSync(path.join(outputDirectory, 'robots.txt')), true);
+    const homepage = fs.readFileSync(path.join(outputDirectory, 'index.html'), 'utf8');
+    assert.match(homepage, /<meta name="google-site-verification" content="OD_VZ7cAspaYJPkAdT3l2Y8x_G0AL1g5qdkNsGTbGGo"/);
 
     const sitemap = fs.readFileSync(path.join(outputDirectory, 'sitemap.xml'), 'utf8');
     const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url));
