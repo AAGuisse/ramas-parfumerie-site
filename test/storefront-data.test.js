@@ -293,7 +293,12 @@ test('every page that loads the storefront data uses the database-only asset ver
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
     assert.match(html, /assets\/data\.js\?v=20261113-delivery-1/, page);
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
-    if (canonical) assert.match(canonical[1], /^https:\/\/ramas-parfumerie-site\.onrender\.com\//, page);
+    if (page !== 'admin.html') {
+      assert.ok(canonical, `${page} should declare its canonical URL`);
+      const canonicalUrl = new URL(canonical[1]);
+      assert.equal(canonicalUrl.hostname, 'ramas-parfumerie-site.vercel.app', page);
+      assert.equal(canonicalUrl.pathname, page === 'index.html' ? '/' : `/${page}`, page);
+    }
   }
 });
 

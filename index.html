@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FCF8F2">
 <title>Rama's Parfumerie, parfums et beauté à Dakar, Sénégal</title>
 <meta name="description" content="Rama's Parfumerie, boutique en ligne de parfums, brumes corporelles, huiles parfumées et soins de beauté au Sénégal. Livraison à Dakar, paiement Wave et Orange Money.">
-<link rel="canonical" href="https://ramas-parfumerie-site.onrender.com/">
+<link rel="canonical" href="https://ramas-parfumerie-site.vercel.app/">
 <link rel="icon" type="image/png" href="assets/logo-ramas-parfumerie.png">
 
 <meta property="og:type" content="website">
@@ -16,10 +16,13 @@
 <meta property="og:title" content="Rama's Parfumerie, parfums et beauté à Dakar, Sénégal">
 <meta property="og:description" content="Rama's Parfumerie, boutique en ligne de parfums, brumes corporelles, huiles parfumées et soins de beauté au Sénégal. Livraison à Dakar, paiement Wave et Orange Money.">
 <meta property="og:locale" content="fr_SN">
+<meta property="og:url" content="https://ramas-parfumerie-site.vercel.app/">
+<meta property="og:image" content="https://ramas-parfumerie-site.vercel.app/assets/logo-ramas-parfumerie.png">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rama's Parfumerie, parfums et beauté à Dakar, Sénégal">
 <meta name="twitter:description" content="Rama's Parfumerie, boutique en ligne de parfums, brumes corporelles, huiles parfumées et soins de beauté au Sénégal. Livraison à Dakar, paiement Wave et Orange Money.">
+<meta name="twitter:image" content="https://ramas-parfumerie-site.vercel.app/assets/logo-ramas-parfumerie.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,19 +32,31 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Store",
-  "name": "Rama's Parfumerie",
-  "description": "Boutique de parfums, brumes corporelles, huiles parfumées et produits de beauté au Sénégal.",
-  "image": "[À compléter : URL du logo ou de la photo de la boutique]",
-  "telephone": "+221781558813",
-  "email": "[À compléter : email]",
-  "priceRange": "4000-72000 XOF",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Dakar",
-    "addressCountry": "SN"
-  },
-  "sameAs": []
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ramas-parfumerie-site.vercel.app/#organization",
+      "name": "Rama's Parfumerie",
+      "url": "https://ramas-parfumerie-site.vercel.app/",
+      "logo": "https://ramas-parfumerie-site.vercel.app/assets/logo-ramas-parfumerie.png",
+      "description": "Boutique en ligne de parfums, brumes corporelles, huiles parfumées et soins de beauté au Sénégal.",
+      "telephone": "+221781558813",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Sénégal"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ramas-parfumerie-site.vercel.app/#website",
+      "name": "Rama's Parfumerie",
+      "url": "https://ramas-parfumerie-site.vercel.app/",
+      "inLanguage": "fr-SN",
+      "publisher": {
+        "@id": "https://ramas-parfumerie-site.vercel.app/#organization"
+      }
+    }
+  ]
 }
 </script>
 </head>

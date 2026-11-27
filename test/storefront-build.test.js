@@ -21,6 +21,21 @@ test('static deployment contains storefront pages and assets but keeps admin on 
     assert.equal(fs.existsSync(path.join(outputDirectory, 'admin.html')), false);
     assert.equal(fs.existsSync(path.join(outputDirectory, 'assets', 'style.css')), true);
     assert.equal(fs.existsSync(path.join(outputDirectory, 'assets', 'data.js')), true);
+    assert.equal(fs.existsSync(path.join(outputDirectory, 'robots.txt')), true);
+
+    const sitemap = fs.readFileSync(path.join(outputDirectory, 'sitemap.xml'), 'utf8');
+    const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url));
+    assert.equal(sitemapUrls.length, 11);
+    for (const url of sitemapUrls) {
+      const page = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+      assert.equal(fs.existsSync(path.join(outputDirectory, page)), true, page);
+    }
+
+    for (const page of publicPages) {
+      const html = fs.readFileSync(path.join(outputDirectory, page), 'utf8');
+      assert.equal(html.includes('ramas-parfumerie-site.onrender.com'), false, page);
+      assert.equal(html.includes('[À compléter'), false, page);
+    }
   } finally {
     fs.rmSync(outputDirectory, { recursive: true, force: true });
   }

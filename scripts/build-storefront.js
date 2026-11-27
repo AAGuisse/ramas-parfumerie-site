@@ -14,6 +14,9 @@ function buildStorefront(outputDirectory = path.join(root, 'dist')) {
   }
 
   fs.cpSync(path.join(root, 'assets'), path.join(outputDirectory, 'assets'), { recursive: true });
+  for (const file of ['robots.txt', 'sitemap.xml']) {
+    fs.copyFileSync(path.join(root, file), path.join(outputDirectory, file));
+  }
 }
 
 if (require.main === module) {
